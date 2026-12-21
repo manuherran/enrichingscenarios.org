@@ -1,6 +1,5 @@
 :root { --ink:#2a1f33; --soft:#62566b; --line:#ddd6e2; --bg:#fdfcfe; --accent:#7a2e6b; --deep:#33203f; --menu:58px; }
 * { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
 body { margin:0; background:var(--bg); color:var(--ink); font:19px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif; }
 a { color:var(--accent); text-underline-offset:3px; }
 a:focus-visible { outline:3px solid currentColor; outline-offset:3px; }
@@ -165,7 +164,7 @@ footer { margin-top:44px; border-top:1px solid var(--line); padding:26px 0 40px;
   .list a{grid-template-columns:112px 1fr;gap:16px} .list img{aspect-ratio:1} .list strong{font-size:20px}
   .logo{align-items:flex-start;gap:18px} .logo img{width:80px;height:80px}
 }
-@media (prefers-reduced-motion:reduce) { html{scroll-behavior:auto} .card::after,.carousel button{transition:none} }
+@media (prefers-reduced-motion:reduce) { .card::after,.carousel button{transition:none} }
 .obj { scroll-margin-top:80px; }
 .btn { display:inline-block; padding:12px 22px; border-radius:5px; background:var(--accent); color:#fff; text-decoration:none; font:600 17px/1.4 "Segoe UI",system-ui,sans-serif; }
 .btn:hover { background:var(--deep); }
