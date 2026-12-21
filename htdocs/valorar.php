@@ -4,7 +4,7 @@
 // POST {pregunta: successor, respuesta: ok|a|b} suma una respuesta de comprensión; GET las devuelve en «comprension» (ok = bien entendido).
 // No guarda quién contesta: ni nombre, ni IP, ni identificador. El fichero de totales empieza por «exit» para que no se pueda leer desde fuera.
 // Las respuestas de la encuesta anterior (hasta el 21-12-2026) siguen en valoraciones-datos.php, sin tocar.
-const ESCENARIOS = array('aligned', 'shield', 'computations', 'attention', 'machine-pain', 'solar', 'noosphere', 'replicas', 'time', 'analogue', 'past', 'emotions', 'water', 'rivals', 'hell', 'replaced', 'secrets', 'opaque', 'mosquito', 'plateau');
+const ESCENARIOS = array('aligned', 'shield', 'computations', 'attention', 'machine-pain', 'solar', 'noosphere', 'replicas', 'time', 'analogue', 'past', 'emotions', 'water', 'rivals', 'allies', 'hell', 'replaced', 'secrets', 'opaque', 'mosquito', 'plateau');
 const PREGUNTAS = array('successor', 'dignity');
 const RESPUESTAS = array('ok', 'a', 'b');
 const MINIMO = 30; // con menos apariciones no se enseñan resultados
