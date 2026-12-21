@@ -1,0 +1,21 @@
+# Only the public website (htdocs/) is published here
+/*
+!/.gitignore
+!/README.md
+!/htdocs/
+
+# Visitors' answers and proposals: they exist only on the server
+*-datos.php
+
+.env
+.env.*
+*.sql
+*.log
+*.bak
+*.zip
+*.key
+*.pem
+__pycache__/
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,151 @@
+// Carrusel de escenarios. Sin JavaScript se puede recorrer igual, deslizando, y sin preguntas.
+{
+  const stage = document.querySelector('.stage');
+  const track = stage.querySelector('.track');
+  const dotBox = stage.querySelector('.dots');
+  const next = stage.querySelector('.next'), prev = stage.querySelector('.prev');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const dotOf = new Map();
+  { const ds = [...dotBox.children]; [...track.children].forEach((c, i) => dotOf.set(c, ds[i])); }
+  let cur = 0, timer, hold = 0;
+
+  const shuffle = a => {
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  // Grupos de tres con una pausa detrás. Los escenarios que se prestan a malentendidos (los que tienen plantilla quiz-…)
+  // cierran cada uno su grupo, y la pausa comprueba si se han entendido. Los del paso 3 se barajan.
+  const copy = id => stage.querySelector('#' + id).content.firstElementChild.cloneNode(true);
+  const hasQuiz = c => !!stage.querySelector('#quiz-' + c.dataset.id);
+  const all = [...track.children], rest = shuffle(all.filter(c => 'more' in c.dataset));
+  const groups = [[...all.filter(c => !('more' in c.dataset) && !hasQuiz(c)), ...rest.splice(0, 1)]];
+  all.filter(hasQuiz).forEach(c => groups.push([...rest.splice(0, 2), c]));
+  const join = groups.length;  // la invitación va tras el primer grupo sin pregunta de comprensión
+  while (rest.length) groups.push(rest.splice(0, 3));
+  groups.forEach((three, i) => {
+    track.append(...three);
+    three.forEach(c => dotBox.append(dotOf.get(c)));
+    const last = three[three.length - 1];
+    if (hasQuiz(last)) track.append(quiz(last));
+    else if (i === join) track.append(copy('join'));
+    else if (three.length === 3) track.append(question(three));
+  });
+  const cards = [...track.children];
+
+  function send(url, data) { return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); }
+  function goOn(q) { q.querySelector('.go-on').addEventListener('click', e => { e.stopPropagation(); go(cur + 1); track.focus({ preventScroll: true }); }); }
+
+  // Pregunta A/B/C: la respuesta se explica siempre, se acierte o no
+  function quiz(card) {
+    const q = copy('quiz-' + card.dataset.id), d = q.dataset, acts = q.querySelector('.acts'), box = q.querySelector('.opts');
+    const bs = shuffle([...box.children]);
+    bs.forEach((b, i) => {
+      b.querySelector('b').textContent = 'ABC'[i];
+      b.addEventListener('click', e => {
+        if (cards[cur] !== q) return;
+        e.stopPropagation();
+        const ok = b.dataset.r === 'ok';
+        bs.forEach(x => {
+          x.disabled = true;
+          x.setAttribute('aria-pressed', x === b);
+          if (x.dataset.r === 'ok') { x.classList.add('right'); x.querySelector('b').textContent += ' ✓'; }
+          else if (x === b) x.querySelector('b').textContent += ' ✗';
+        });
+        q.querySelector('.msg').textContent = ok ? d.yes : d.no;
+        q.querySelector('.why').hidden = acts.hidden = false;
+        q.classList.add('done');
+        acts.querySelector('a').focus({ preventScroll: true });
+        send(d.url, { pregunta: d.quiz, respuesta: b.dataset.r }).catch(() => {});  // si no se guarda, la explicación sirve igual
+      });
+    });
+    box.append(...bs);
+    goOn(q);
+    return q;
+  }
+
+  function question(three) {
+    const q = copy('ask'), d = q.dataset, msg = q.querySelector('.msg'), acts = q.querySelector('.acts');
+    const bs = three.map(c => {
+      const b = document.createElement('button'), im = document.createElement('img'), s = document.createElement('span');
+      b.type = 'button';
+      im.src = c.querySelector('img').getAttribute('src');
+      im.alt = '';
+      im.loading = 'lazy';
+      s.textContent = c.querySelector('h2').textContent;
+      b.append(im, s);
+      b.addEventListener('click', async e => {
+        if (cards[cur] !== q) return;  // aún no está en el centro: solo se acerca
+        e.stopPropagation();
+        bs.forEach(x => { x.disabled = true; x.setAttribute('aria-pressed', x === b); });
+        const a = acts.querySelector('a');
+        a.href = c.querySelector('.cap a').href;
+        a.textContent = d.read.replace('{t}', s.textContent);
+        acts.hidden = false;
+        q.classList.add('done');
+        msg.textContent = d.ok;
+        a.focus({ preventScroll: true });
+        try {
+          const r = await send(d.url, { vistos: three.map(x => x.dataset.id), elegido: c.dataset.id });
+          if (!r.ok) throw 0;
+          const p = (await r.json()).porcentajes;
+          msg.textContent = `${d.ok} ${p ? d.res : d.few}`;
+          if (p) bs.forEach((x, i) => {
+            const n = document.createElement('b');
+            n.textContent = p[three[i].dataset.id] + ' %';
+            x.append(n);
+          });
+        } catch { msg.textContent = d.fail; }
+      });
+      return b;
+    });
+    q.querySelector('.opts').append(...bs);
+    goOn(q);
+    return q;
+  }
+
+  const mark = i => {
+    cur = i;
+    const asks = cards[i].classList.contains('ask');
+    stage.classList.toggle('asking', asks);
+    cards.forEach((c, k) => c.classList.toggle('on', k === i));
+    // Las preguntas no tienen punto: se queda marcado el del último escenario visto
+    const at = asks ? cards[i - 1] : cards[i];
+    dotOf.forEach((d, c) => c === at ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
+  };
+  const go = (i, smooth = true) => {
+    i = (i + cards.length) % cards.length;
+    const c = cards[i];
+    hold = Date.now() + 1500;
+    mark(i);
+    track.scrollTo({ left: c.offsetLeft - (track.clientWidth - c.clientWidth) / 2, behavior: smooth && !calm.matches ? 'smooth' : 'instant' });
+  };
+  const nearest = () => {
+    const mid = track.scrollLeft + track.clientWidth / 2;
+    const d = cards.map(c => Math.abs(c.offsetLeft + c.clientWidth / 2 - mid));
+    return d.indexOf(Math.min(...d));
+  };
+
+  // Mientras dura un desplazamiento pedido con las flechas no se cambia de escenario a mitad de camino.
+  const settle = () => {
+    const n = nearest();
+    if (n !== cur && Date.now() < hold) timer = setTimeout(settle, 120);
+    else mark(n);
+  };
+  track.addEventListener('scroll', () => { clearTimeout(timer); timer = setTimeout(settle, 120); }, { passive: true });
+  ['touchstart', 'wheel'].forEach(t => track.addEventListener(t, () => { hold = 0; }, { passive: true }));
+  next.addEventListener('click', () => go(cur + 1));
+  prev.addEventListener('click', () => go(cur - 1));
+  dotOf.forEach((d, c) => d.addEventListener('click', e => { e.preventDefault(); go(cards.indexOf(c)); }));
+  cards.forEach((c, i) => c.addEventListener('click', e => { if (i !== cur) { e.preventDefault(); go(i); } }));
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || scrollY > innerHeight / 2) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+  });
+  addEventListener('resize', () => go(cur, false));
+  next.hidden = prev.hidden = false;
+  mark(nearest());
+}
