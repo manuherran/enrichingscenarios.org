@@ -22,6 +22,10 @@ RewriteRule ^scenarios/the-turtles-shield(/.*)?$ https://enrichingscenarios.org/
 RewriteRule ^scenarios/hand-in-hand(/.*)?$ https://enrichingscenarios.org/scenarios/aligned-machines/ [L,R=301]
 RewriteRule ^es/escenarios/de-la-mano(/.*)?$ https://enrichingscenarios.org/es/escenarios/maquinas-alineadas/ [L,R=301]
 
+# Nombre antiguo de «Enfriar el agua» (cambiado el 21-12-2026)
+RewriteRule ^scenarios/warming-the-water(/.*)?$ https://enrichingscenarios.org/scenarios/cooling-the-water/ [L,R=301]
+RewriteRule ^es/escenarios/calentar-el-agua(/.*)?$ https://enrichingscenarios.org/es/escenarios/enfriar-el-agua/ [L,R=301]
+
 DirectoryIndex index.html
 Options -Indexes
 
