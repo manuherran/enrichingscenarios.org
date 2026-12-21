@@ -18,6 +18,10 @@ RewriteRule ^ https://enrichingscenarios.org%{REQUEST_URI} [L,R=301]
 # Nombre antiguo de TurtleShield en inglés (cambiado el 21-12-2026)
 RewriteRule ^scenarios/the-turtles-shield(/.*)?$ https://enrichingscenarios.org/scenarios/turtleshield/ [L,R=301]
 
+# Nombre antiguo de «Máquinas alineadas» (cambiado el 21-12-2026)
+RewriteRule ^scenarios/hand-in-hand(/.*)?$ https://enrichingscenarios.org/scenarios/aligned-machines/ [L,R=301]
+RewriteRule ^es/escenarios/de-la-mano(/.*)?$ https://enrichingscenarios.org/es/escenarios/maquinas-alineadas/ [L,R=301]
+
 DirectoryIndex index.html
 Options -Indexes
 
