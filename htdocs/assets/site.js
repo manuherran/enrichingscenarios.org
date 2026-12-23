@@ -20,9 +20,10 @@
   // plantilla quiz-…), la pausa comprueba si se ha entendido; si no, pregunta cuál interesa más. Los del paso 3 se barajan.
   const copy = id => stage.querySelector('#' + id).content.firstElementChild.cloneNode(true);
   const hasQuiz = c => !!stage.querySelector('#quiz-' + c.dataset.id);
-  const all = [...track.children], rest = shuffle(all.filter(c => 'more' in c.dataset));
+  const all = [...track.children], first = ['aligned', 'successor', 'computations'];
+  const rest = shuffle(all.filter(c => 'more' in c.dataset && !first.includes(c.dataset.id)));
   const card = id => all.find(c => c.dataset.id === id);
-  const groups = [[card('aligned'), card('successor'), ...rest.splice(0, 1)]];
+  const groups = [first.map(card)];
   ['dignity', 'shield'].forEach(id => groups.push([...rest.splice(0, 2), card(id)]));
   const join = groups.length;  // la invitación va tras el primer grupo sin pregunta de comprensión
   while (rest.length) groups.push(rest.splice(0, 3));

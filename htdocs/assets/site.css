@@ -35,10 +35,11 @@ header .brand { display:flex; align-items:center; gap:11px; color:#fff; font:19p
 .next { right:calc((100% - var(--w)) / 2 - 38px); }
 .prev { left:calc((100% - var(--w)) / 2 - 38px); }
 .prev svg { transform:scaleX(-1); }
-.under { flex:none; display:grid; grid-template-columns:1fr auto; gap:20px; align-items:center; width:var(--w); margin-inline:auto; padding:10px 0; }
+.under { flex:none; display:grid; grid-template-columns:auto minmax(0,1fr); gap:20px; align-items:center; width:var(--w); margin-inline:auto; padding:10px 0; }
+.under h1 { white-space:nowrap; }
 h1 { font-size:19px; line-height:1.3; font-weight:400; margin:0; }
-.dots { display:flex; }
-.dots a { display:grid; place-items:center; width:32px; height:44px; }
+.dots { display:flex; justify-content:flex-end; }
+.dots a { display:grid; place-items:center; flex:0 1 32px; min-width:0; height:44px; }
 .dots a::before { content:""; width:11px; height:11px; border-radius:50%; border:2px solid #cbbcd6; }
 .dots a[aria-current]::before { background:#fff; border-color:#fff; }
 
@@ -145,6 +146,8 @@ main h3 { margin:34px 0 0; font:600 17px/1.4 "Segoe UI",system-ui,sans-serif; }
 main .invite { margin-top:56px; padding-top:36px; border-top:1px solid var(--line); }
 .invite h2 { font-size:25px; }
 footer { margin-top:44px; border-top:1px solid var(--line); padding:26px 0 40px; color:var(--soft); font:15px/1.6 "Segoe UI",system-ui,sans-serif; }
+/* Título encima de los puntos: con muchos escenarios no caben en la misma línea */
+@media (max-width:1200px) { .under { grid-template-columns:minmax(0,1fr); gap:0; } .under h1 { text-align:center; } .dots { justify-content:center; } }
 @media (max-width:700px) {
   :root{--menu:142px}
   body{font-size:18px} main section{padding-top:38px}
@@ -152,8 +155,8 @@ footer { margin-top:44px; border-top:1px solid var(--line); padding:26px 0 40px;
   header .brand{font-size:17px} .brand svg{width:30px;height:30px}
   .carousel button{width:56px;height:56px;margin-top:-28px} .carousel button svg{width:28px;height:28px}
   .next{right:8px} .prev{left:8px}
-  .under{grid-template-columns:1fr;justify-items:center;gap:0} .under h1{font-size:16px;text-align:center}
-  .dots a{width:22px}
+  .under h1{font-size:16px;white-space:normal}
+  .dots{display:grid;grid-template-columns:repeat(14,1fr)} .dots a{height:28px}
   .menu{position:static;font-size:16px}
   .menu > div{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 12px;width:90vw}
   .menu .mark{display:none}
@@ -171,7 +174,7 @@ footer { margin-top:44px; border-top:1px solid var(--line); padding:26px 0 40px;
 .list em { font-style:normal; color:var(--ink); }
 .levels th small { display:block; color:var(--soft); font-size:13px; }
 @media (max-width:700px) {
-  .dots a{width:17px} .dots a::before{width:9px;height:9px}
+  .dots a::before{width:9px;height:9px}
   .carousel:has(.ask.on) .prev,.carousel:has(.ask.on) .next{top:auto;bottom:8px;width:48px;height:48px}
   .carousel:has(.ask.done.on) .prev,.carousel:has(.ask.done.on) .next{display:none}
   .ask > *{width:calc(100% - 36px);padding:12px 0 62px} .ask.done > *{padding-bottom:12px} .ask h2{font-size:22px} .ask p{font-size:16px;margin-bottom:10px} .ask .hint,.ask.done .small{display:none}
