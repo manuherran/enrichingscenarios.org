@@ -36,6 +36,10 @@ RewriteRule ^es/escenarios/diecisiete-millones-de-lineas(/.*)?$ https://enrichin
 RewriteRule ^scenarios/the-mosquito-in-the-room(/.*)?$ https://enrichingscenarios.org/scenarios/the-tiger-and-the-fly/ [L,R=301]
 RewriteRule ^es/escenarios/el-mosquito-en-la-habitacion(/.*)?$ https://enrichingscenarios.org/es/escenarios/el-tigre-y-la-mosca/ [L,R=301]
 
+# El escenario de Teilhard cambió de nombre el 23-12-2026
+RewriteRule ^scenarios/teilhards-dream(/.*)?$ https://enrichingscenarios.org/scenarios/the-noosphere-awakens/ [L,R=301]
+RewriteRule ^es/escenarios/el-sueno-de-teilhard(/.*)?$ https://enrichingscenarios.org/es/escenarios/la-noosfera-despierta/ [L,R=301]
+
 DirectoryIndex index.html
 Options -Indexes
 
