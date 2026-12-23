@@ -16,20 +16,21 @@
     }
     return a;
   };
-  // Grupos de tres con una pausa detrás. Los escenarios que se prestan a malentendidos (los que tienen plantilla quiz-…)
-  // cierran cada uno su grupo, y la pausa comprueba si se han entendido. Los del paso 3 se barajan.
+  // Grupos de tres con una pausa detrás. Si en el grupo hay un escenario que se presta a malentendidos (los que tienen
+  // plantilla quiz-…), la pausa comprueba si se ha entendido; si no, pregunta cuál interesa más. Los del paso 3 se barajan.
   const copy = id => stage.querySelector('#' + id).content.firstElementChild.cloneNode(true);
   const hasQuiz = c => !!stage.querySelector('#quiz-' + c.dataset.id);
   const all = [...track.children], rest = shuffle(all.filter(c => 'more' in c.dataset));
-  const groups = [[...all.filter(c => !('more' in c.dataset) && !hasQuiz(c)), ...rest.splice(0, 1)]];
-  all.filter(hasQuiz).forEach(c => groups.push([...rest.splice(0, 2), c]));
+  const card = id => all.find(c => c.dataset.id === id);
+  const groups = [[card('aligned'), card('successor'), ...rest.splice(0, 1)]];
+  ['dignity', 'shield'].forEach(id => groups.push([...rest.splice(0, 2), card(id)]));
   const join = groups.length;  // la invitación va tras el primer grupo sin pregunta de comprensión
   while (rest.length) groups.push(rest.splice(0, 3));
   groups.forEach((three, i) => {
     track.append(...three);
     three.forEach(c => dotBox.append(dotOf.get(c)));
-    const last = three[three.length - 1];
-    if (hasQuiz(last)) track.append(quiz(last));
+    const tricky = three.find(hasQuiz);
+    if (tricky) track.append(quiz(tricky));
     else if (i === join) track.append(copy('join'));
     else if (three.length === 3) track.append(question(three));
   });
