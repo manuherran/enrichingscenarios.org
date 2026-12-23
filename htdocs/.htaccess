@@ -26,6 +26,12 @@ RewriteRule ^es/escenarios/de-la-mano(/.*)?$ https://enrichingscenarios.org/es/e
 RewriteRule ^scenarios/warming-the-water(/.*)?$ https://enrichingscenarios.org/scenarios/cooling-the-water/ [L,R=301]
 RewriteRule ^es/escenarios/calentar-el-agua(/.*)?$ https://enrichingscenarios.org/es/escenarios/enfriar-el-agua/ [L,R=301]
 
+# Nombres antiguos de «La meseta» y «Nadie sabe por qué» (cambiados el 22-12-2026)
+RewriteRule ^scenarios/five-hundred-times-more(/.*)?$ https://enrichingscenarios.org/scenarios/the-plateau/ [L,R=301]
+RewriteRule ^es/escenarios/quinientas-veces-mas(/.*)?$ https://enrichingscenarios.org/es/escenarios/la-meseta/ [L,R=301]
+RewriteRule ^scenarios/seventeen-million-lines(/.*)?$ https://enrichingscenarios.org/scenarios/nobody-knows-why/ [L,R=301]
+RewriteRule ^es/escenarios/diecisiete-millones-de-lineas(/.*)?$ https://enrichingscenarios.org/es/escenarios/nadie-sabe-por-que/ [L,R=301]
+
 DirectoryIndex index.html
 Options -Indexes
 
