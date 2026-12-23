@@ -32,6 +32,10 @@ RewriteRule ^es/escenarios/quinientas-veces-mas(/.*)?$ https://enrichingscenario
 RewriteRule ^scenarios/seventeen-million-lines(/.*)?$ https://enrichingscenarios.org/scenarios/nobody-knows-why/ [L,R=301]
 RewriteRule ^es/escenarios/diecisiete-millones-de-lineas(/.*)?$ https://enrichingscenarios.org/es/escenarios/nadie-sabe-por-que/ [L,R=301]
 
+# Nombre antiguo de «El tigre y la mosca» (cambiado el 23-12-2026)
+RewriteRule ^scenarios/the-mosquito-in-the-room(/.*)?$ https://enrichingscenarios.org/scenarios/the-tiger-and-the-fly/ [L,R=301]
+RewriteRule ^es/escenarios/el-mosquito-en-la-habitacion(/.*)?$ https://enrichingscenarios.org/es/escenarios/el-tigre-y-la-mosca/ [L,R=301]
+
 DirectoryIndex index.html
 Options -Indexes
 
