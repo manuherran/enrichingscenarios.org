@@ -28,9 +28,8 @@
     const mine = all.filter(c => c.dataset.b === g.dataset.b), free = shuffle(mine.filter(c => !('fixed' in c.dataset)));
     const list = [...mine.filter(c => 'fixed' in c.dataset), ...free];
     join = groups.length + 1;
-    // Si hay varios con pregunta de comprensión, grupos de dos, para que cada uno tenga la suya
-    const size = mine.filter(hasQuiz).length > 1 ? 2 : 3;
-    while (list.length) groups.push(list.splice(0, size));
+    // Grupos de dos si en uno de tres coincidieran dos preguntas de comprensión, para que cada una tenga la suya
+    while (list.length) groups.push(list.splice(0, list.slice(0, 3).filter(hasQuiz).length > 1 ? 2 : 3));
   });
   groups.forEach((three, i) => {
     track.append(...three);
@@ -40,6 +39,10 @@
     if (pause) { pause.dataset.b = three[0].dataset.b; track.append(pause); }
   });
   const cards = [...track.children];
+  // Las flechas de cada escenario siguen este mismo orden (steps.js)
+  try {
+    sessionStorage.setItem('steps', JSON.stringify(cards.filter(c => c.dataset.id).map(c => [new URL(c.querySelector('.cap a').href).pathname, c.querySelector('h2').textContent])));
+  } catch { /* sin almacenamiento, vale el orden de lectura */ }
 
   function send(url, data) { return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); }
   function goOn(q) { q.querySelector('.go-on').addEventListener('click', e => { e.stopPropagation(); go(cur + 1); track.focus({ preventScroll: true }); }); }

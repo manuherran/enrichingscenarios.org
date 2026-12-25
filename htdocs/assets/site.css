@@ -149,6 +149,12 @@ main h3 { margin:34px 0 0; font:600 17px/1.4 "Segoe UI",system-ui,sans-serif; }
 .tags + section { padding-top:26px; }
 .logo { display:flex; align-items:center; gap:28px; }
 .logo img { flex:none; }
+.photo .side { position:absolute; z-index:2; top:42%; width:64px; height:64px; margin-top:-32px; display:grid; place-items:center; color:#fff; filter:drop-shadow(0 1px 5px rgba(28,16,36,.75)); transition:transform .15s; }
+.photo .side.prev:hover { transform:translateX(-4px); } .photo .side.next:hover { transform:translateX(4px); }
+.photo .side:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+.photo .side svg { width:44px; height:44px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.photo .side.prev { left:18px; right:auto; } .photo .side.next { right:18px; left:auto; }
+@media (max-width:700px) { .photo .side { top:34%; width:48px; height:48px; } .photo .side svg { width:36px; height:36px; } .photo .side.prev { left:4px; } .photo .side.next { right:4px; } }
 .pager { display:flex; justify-content:space-between; gap:24px; margin-top:40px; }
 .pager a { flex:1; line-height:1.35; }
 .pager a + a { text-align:right; }
@@ -180,7 +186,7 @@ footer { margin-top:44px; border-top:1px solid var(--line); padding:26px 0 40px;
   .list a{grid-template-columns:112px 1fr;gap:16px} .list img{aspect-ratio:1} .list strong{font-size:20px}
   .logo{align-items:flex-start;gap:18px} .logo img{width:80px;height:80px}
 }
-@media (prefers-reduced-motion:reduce) { .card::after,.carousel button{transition:none} }
+@media (prefers-reduced-motion:reduce) { .card::after,.carousel button,.photo .side{transition:none} }
 .obj { scroll-margin-top:80px; }
 .btn { display:inline-block; padding:12px 22px; border-radius:5px; background:var(--accent); color:#fff; text-decoration:none; font:600 17px/1.4 "Segoe UI",system-ui,sans-serif; }
 .btn:hover { background:var(--deep); }
