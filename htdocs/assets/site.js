@@ -6,7 +6,7 @@
   const next = stage.querySelector('.next'), prev = stage.querySelector('.prev');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const dotOf = new Map();
-  { const ds = [...dotBox.children]; [...track.children].forEach((c, i) => dotOf.set(c, ds[i])); }
+  { const ds = [...dotBox.querySelectorAll('a:not(.more)')]; [...track.children].forEach((c, i) => dotOf.set(c, ds[i])); }
   let cur = 0, timer, hold = 0;
 
   const shuffle = a => {
@@ -40,6 +40,14 @@
     if (pause) { pause.dataset.b = three[0].dataset.b; track.append(pause); }
   });
   const cards = [...track.children];
+  // En los bloques largos solo se ven los seis primeros círculos y el último; los de en medio se resumen en los puntos suspensivos
+  const moreOf = new Map();
+  dotBox.querySelectorAll('.more').forEach(m => {
+    const ds = [...dotOf.values()].filter(d => d.dataset.b === m.dataset.b), mine = cards.filter(c => dotOf.has(c) && c.dataset.b === m.dataset.b);
+    ds.forEach(d => d.classList.remove('off'));
+    mine.slice(6, -1).forEach(c => { dotOf.get(c).classList.add('off'); moreOf.set(c, m); });
+    dotOf.get(mine[mine.length - 1]).before(m);
+  });
   // Las flechas de cada escenario siguen este mismo orden (steps.js)
   try {
     sessionStorage.setItem('steps', JSON.stringify(cards.filter(c => c.dataset.id).map(c => [new URL(c.querySelector('.cap a').href).pathname, c.querySelector('h2').textContent])));
@@ -126,7 +134,8 @@
     const at = asks ? cards[i - 1] : cards[i];
     stage.dataset.b = cards[i].dataset.b;
     guide.forEach(g => g.dataset.b === stage.dataset.b ? g.setAttribute('aria-current', 'true') : g.removeAttribute('aria-current'));
-    dotOf.forEach((d, c) => c === at ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
+    const lit = moreOf.get(at) || dotOf.get(at);
+    dotBox.querySelectorAll('a').forEach(d => d === lit ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
   };
   const go = (i, smooth = true) => {
     i = (i + cards.length) % cards.length;

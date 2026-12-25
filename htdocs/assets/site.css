@@ -51,6 +51,10 @@ h1 { font-size:19px; line-height:1.3; font-weight:400; margin:0; }
 .dots a { display:grid; place-items:center; flex:0 1 32px; min-width:0; height:44px; }
 .dots a::before { content:""; width:11px; height:11px; border-radius:50%; border:2px solid var(--c); }
 .dots a[aria-current]::before { background:var(--c); }
+.dots a.off { display:none; }
+.dots a.more { flex:0 0 auto; padding:0 5px; }
+.dots a.more::before { content:""; width:24px; height:14px; border:0; border-radius:7px; background:radial-gradient(circle at 50% 50%,var(--c) 0 2px,transparent 2.6px) 0 0 / 8px 100% repeat-x; }
+.dots a.more[aria-current]::before { background:radial-gradient(circle at 50% 50%,#1c1024 0 2px,transparent 2.6px) 0 0 / 8px 100% repeat-x var(--c); }
 .dots [data-b="1"] + [data-b="2"],.dots [data-b="2"] + [data-b="3"] { margin-left:14px; }
 
 /* La pregunta que sale cada tres escenarios, y la invitación */
