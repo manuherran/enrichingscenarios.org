@@ -16,7 +16,7 @@
     }
     return a;
   };
-  // Grupos de tres con una pausa detrás. Si en el grupo hay un escenario que se presta a malentendidos (los que tienen
+  // Grupos de tres con una pausa detrás (de cuatro si solo quedan cuatro en el bloque, para no dejar uno suelto). Si en el grupo hay un escenario que se presta a malentendidos (los que tienen
   // plantilla quiz-…), la pausa comprueba si se ha entendido; si no, pregunta cuál interesa más. Los grupos no mezclan
   // bloques; en cada bloque van primero los que tienen data-fixed y los demás se barajan.
   const copy = id => stage.querySelector('#' + id).content.firstElementChild.cloneNode(true);
@@ -29,13 +29,13 @@
     const list = [...mine.filter(c => 'fixed' in c.dataset), ...free];
     join = groups.length + 1;
     // Grupos de dos si en uno de tres coincidieran dos preguntas de comprensión, para que cada una tenga la suya
-    while (list.length) groups.push(list.splice(0, list.slice(0, 3).filter(hasQuiz).length > 1 ? 2 : 3));
+    while (list.length) groups.push(list.splice(0, list.slice(0, 3).filter(hasQuiz).length > 1 ? 2 : list.length === 4 && list.filter(hasQuiz).length < 2 ? 4 : 3));
   });
   groups.forEach((three, i) => {
     track.append(...three);
     three.forEach(c => dotBox.append(dotOf.get(c)));
     const tricky = three.find(hasQuiz);
-    const pause = tricky ? quiz(tricky) : i === join ? copy('join') : three.length === 3 ? question(three) : null;
+    const pause = tricky ? quiz(tricky) : i === join ? copy('join') : three.length > 2 ? question(three) : null;
     if (pause) { pause.dataset.b = three[0].dataset.b; track.append(pause); }
   });
   const cards = [...track.children];
@@ -77,6 +77,7 @@
 
   function question(three) {
     const q = copy('ask'), d = q.dataset, msg = q.querySelector('.msg'), acts = q.querySelector('.acts');
+    if (three.length === 4) { q.querySelector('h2').textContent = d.h4; q.querySelector('.hint').textContent = d.p4; q.classList.add('four'); }
     const bs = three.map(c => {
       const b = document.createElement('button'), im = document.createElement('img'), s = document.createElement('span');
       b.type = 'button';

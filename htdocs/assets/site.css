@@ -314,3 +314,16 @@ header .tools { display:flex; gap:22px; }
   .jobs ul li { font-size:14px; padding-inline:3px; } .jobs small { font-size:11.5px; }
 }
 @media (min-width:701px) and (max-width:900px) { .menu { font-size:16px; } .menu > div { gap:12px; } }
+/* Pregunta con cuatro escenarios: de dos en dos, para que quepa sin desplazar */
+.four .opts { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.carousel .four .opts button { top:0; margin:0; grid-template-columns:96px 1fr auto; gap:12px; padding-right:12px; font-size:18px; }
+.four .opts img { width:96px; height:80px; }
+.four .msg { margin-top:12px; }
+@media (max-width:700px) {
+  .four .opts { gap:8px; }
+  .carousel .four .opts button,.carousel .ask.four.done .opts button { top:0; margin:0; padding:0; grid-template-columns:1fr auto; gap:0; font-size:15px; line-height:1.2; }
+  .four .opts img,.ask.four.done .opts img { grid-column:1 / -1; width:100%; height:46px; }
+  .four .opts span { padding:6px 8px 7px; }
+  .four .opts b { padding-right:8px; font-size:14px; white-space:nowrap; }
+  .ask.four.done h2 { font-size:17px; margin-bottom:8px; } .ask.four.done .opts img { height:28px; } .ask.four.done .opts span { padding-block:4px; font-size:14px; }
+}

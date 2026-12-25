@@ -1,6 +1,6 @@
 <?php
 // «¿Cuál de estos tres te interesa más?»: cuenta cuántas veces sale y cuántas se elige cada escenario. GENERADO desde _tools/valorar.php: no editar en htdocs.
-// POST {vistos: [a, b, c], elegido: a} suma un voto. GET devuelve la lista ordenada de los que ya han salido MINIMO veces.
+// POST {vistos: [a, b, c], elegido: a} suma un voto (pueden ser cuatro). GET devuelve la lista ordenada de los que ya han salido MINIMO veces.
 // POST {pregunta: successor, respuesta: ok|a|b} suma una respuesta de comprensión; GET las devuelve en «comprension» (ok = bien entendido).
 // No guarda quién contesta: ni nombre, ni IP, ni identificador. El fichero de totales empieza por «exit» para que no se pueda leer desde fuera.
 // Las respuestas de la encuesta anterior (hasta el 21-12-2026) siguen en valoraciones-datos.php, sin tocar.
@@ -69,7 +69,8 @@ if (is_array($voto) && isset($voto['pregunta'], $voto['respuesta'])) {
 }
 if (!is_array($voto) || !isset($voto['vistos'], $voto['elegido']) || !is_array($voto['vistos']) || !is_string($voto['elegido'])) fin(400, array('error' => 'data'));
 $vistos = array_values(array_filter($voto['vistos'], 'is_string'));
-if (count($voto['vistos']) !== 3 || count(array_unique($vistos)) !== 3 || array_diff($vistos, ESCENARIOS) || !in_array($voto['elegido'], $vistos, true)) fin(400, array('error' => 'data'));
+$n = count($voto['vistos']); // grupos de tres, o de cuatro si el bloque acaba en cuatro
+if ($n < 3 || $n > 4 || count(array_unique($vistos)) !== $n || array_diff($vistos, ESCENARIOS) || !in_array($voto['elegido'], $vistos, true)) fin(400, array('error' => 'data'));
 
 $f = abrir(FICHERO);
 $tot = leer(stream_get_contents($f));
