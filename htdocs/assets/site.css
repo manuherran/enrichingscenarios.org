@@ -167,7 +167,7 @@ footer { margin-top:44px; border-top:1px solid var(--line); padding:26px 0 40px;
   .next{right:8px} .prev{left:8px}
   .under h1{font-size:16px;white-space:normal}
   /* En el móvil solo se ven los puntos del bloque en el que se está */
-  .dots a{height:28px;flex:0 1 7.6vw} .carousel .cap .step{display:none} .dots a[data-b]{margin-left:0}
+  .dots{flex-wrap:wrap} .dots a{height:28px;flex:0 0 calc(100% / 14 - .2px)} .carousel .cap .step{display:none} .dots a[data-b][data-b][data-b]{margin-left:0}
   .stage[data-b="1"] .dots a:not([data-b="1"]),.stage[data-b="2"] .dots a:not([data-b="2"]),.stage[data-b="3"] .dots a:not([data-b="3"]){display:none}
   .guide{gap:6px;width:90vw;padding-bottom:8px} .guide a{display:block;padding:6px 8px;font-size:13px} .guide b{display:inline;font-size:13px} .guide b::after{content:". "} .guide span{display:inline} .guide strong{display:inline} .guide small{display:none}
   .menu{position:static;font-size:16px}
@@ -267,4 +267,18 @@ button.btn:disabled { opacity:.6; cursor:default; }
 .block h2 { display:flex; align-items:center; gap:12px; }
 .block h2 b { flex:none; display:grid; place-items:center; width:42px; height:30px; border-radius:4px; background:var(--c); color:#1c1024; font:600 18px/1 "Segoe UI",system-ui,sans-serif; }
 main .block { scroll-margin-top:calc(var(--menu) - 10px); }
-.ways .see { font:600 16px/1.5 "Segoe UI",system-ui,sans-serif; }
+/* Buscador de escenarios */
+header .tools { display:flex; gap:22px; }
+.tools a { display:flex; align-items:center; gap:7px; }
+.tools svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; }
+[hidden] { display:none !important; }
+.search { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 16px; margin-top:36px; scroll-margin-top:calc(var(--menu) + 16px); font:15px/1.4 "Segoe UI",system-ui,sans-serif; color:var(--soft); }
+.search .q,.search p { grid-column:1 / -1; margin:0; }
+.search .q { color:var(--ink); font-size:18px; font-weight:600; }
+.search input,.search select { display:block; width:100%; margin-top:5px; padding:10px 12px; border:1px solid #8b7f94; border-radius:5px; background:#fff; color:var(--ink); font:16px/1.4 "Segoe UI",system-ui,sans-serif; }
+.search input { padding:13px 15px; font-size:19px; }
+.search input:focus-visible,.search select:focus-visible,.search button:focus-visible { outline:3px solid var(--accent); outline-offset:1px; }
+.search [role=status] { color:var(--ink); font-weight:600; }
+.search button { margin-left:12px; padding:4px 0; border:0; background:none; color:var(--accent); font:inherit; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.list .found { display:block; margin-top:6px; padding-left:10px; border-left:3px solid var(--line); font-size:16px; }
+@media (max-width:700px) { .search { grid-template-columns:1fr 1fr; } header .tools { gap:16px; } }

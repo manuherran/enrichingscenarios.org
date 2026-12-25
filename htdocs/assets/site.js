@@ -23,12 +23,14 @@
   const hasQuiz = c => !!stage.querySelector('#quiz-' + c.dataset.id);
   const guide = [...stage.querySelectorAll('.guide a')];
   const all = [...track.children], groups = [];
-  let join;  // la invitación a proponer va al final del primer bloque
+  let join;  // la invitación a proponer va tras el segundo grupo del último bloque
   guide.forEach(g => {
     const mine = all.filter(c => c.dataset.b === g.dataset.b), free = shuffle(mine.filter(c => !('fixed' in c.dataset)));
     const list = [...mine.filter(c => 'fixed' in c.dataset), ...free];
-    while (list.length) groups.push(list.splice(0, 3));
-    join ??= groups.length - 1;
+    join = groups.length + 1;
+    // Si hay varios con pregunta de comprensión, grupos de dos, para que cada uno tenga la suya
+    const size = mine.filter(hasQuiz).length > 1 ? 2 : 3;
+    while (list.length) groups.push(list.splice(0, size));
   });
   groups.forEach((three, i) => {
     track.append(...three);
