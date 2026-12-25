@@ -288,3 +288,29 @@ header .tools { display:flex; gap:22px; }
 .search button { margin-left:12px; padding:4px 0; border:0; background:none; color:var(--accent); font:inherit; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
 .list .found { display:block; margin-top:6px; padding-left:10px; border-left:3px solid var(--line); font-size:16px; }
 @media (max-width:700px) { .search { grid-template-columns:1fr 1fr; } header .tools { gap:16px; } }
+/* ¿Cuándo?: empleo por niveles y escenarios por plazos */
+.jobs,.jobs ul,.times { list-style:none; padding:0; }
+.jobs > li { margin:0; padding:18px 0 4px; border-top:1px solid var(--line); }
+.jobs h3 { margin:0 0 8px; font-size:19px; }
+.jobs ul { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin:0 0 10px; }
+.jobs ul li { margin:0; padding:7px 6px 9px; border-radius:6px; text-align:center; font:600 16px/1.3 "Segoe UI",system-ui,sans-serif; }
+.jobs small { display:block; font-size:13px; font-weight:400; }
+.jobs > li > p { font:16px/1.5 "Segoe UI",system-ui,sans-serif; margin-bottom:14px; }
+.jobs .baja { background:#b3262e; color:#fff; } .jobs .para { background:#f5a34b; } .jobs .miedo { background:#ffe08a; } .jobs .menos { background:#fff3cd; }
+.jobs .igual { background:#d9e6f5; } .jobs .sube { background:#1f7a5c; color:#fff; } .jobs .prev { background:#cfe9df; } .jobs .nose { background:#f1eef4; color:var(--soft); font-weight:400; }
+.times { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; width:min(1120px,100vw - 60px); margin:26px 0 30px 50%; transform:translateX(-50%); }
+.times li { margin:0; padding:12px 0 0; border-top:8px solid #b3262e; }
+.times li:nth-child(2) { border-color:#f5a34b; } .times li:nth-child(3) { border-color:#4aa3a0; } .times li:nth-child(4) { border-color:#a99ab8; border-top-style:dashed; }
+.times h3 { margin:0; font:400 25px/1.2 Georgia,serif; }
+.times p { min-height:4.6em; margin:4px 0 12px; font:15px/1.5 "Segoe UI",system-ui,sans-serif; }
+.times p strong { display:block; }
+.times a { display:block; margin-bottom:12px; overflow:hidden; border-radius:8px; background:#1c1024; color:#fff; text-decoration:none; }
+.times a:hover span { text-decoration:underline; text-underline-offset:4px; }
+.times img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; }
+.times span { display:block; padding:8px 12px 10px; font-size:18px; line-height:1.25; }
+@media (max-width:900px) { .times { grid-template-columns:1fr 1fr; } }
+@media (max-width:700px) {
+  .times { gap:26px 12px; width:auto; margin-left:0; transform:none; } .times p { min-height:6.2em; } .times h3 { font-size:22px; } .times span { font-size:16px; padding:7px 9px 9px; }
+  .jobs ul li { font-size:14px; padding-inline:3px; } .jobs small { font-size:11.5px; }
+}
+@media (min-width:701px) and (max-width:900px) { .menu { font-size:16px; } .menu > div { gap:12px; } }
