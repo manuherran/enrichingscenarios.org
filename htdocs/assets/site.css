@@ -13,11 +13,20 @@ header a { text-decoration:none; padding:12px 0; }
 header a:hover { color:#fff; text-decoration:underline; }
 header .brand { display:flex; align-items:center; gap:11px; color:#fff; font:19px/1.4 Georgia,serif; }
 .brand svg { width:34px; height:34px; }
+.guide { flex:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; width:min(84vw,1700px); margin-inline:auto; padding-bottom:12px; }
+.guide a { display:flex; align-items:center; gap:12px; padding:8px 14px; border:2px solid var(--c); border-radius:6px; color:#fff; text-decoration:none; font:15px/1.3 "Segoe UI",system-ui,sans-serif; }
+.guide a:hover { background:#3a2747; }
+.guide b { font:600 24px/1 "Segoe UI",system-ui,sans-serif; color:var(--c); }
+.guide strong,.guide small { display:block; font-size:inherit; }
+.guide strong { font-weight:600; }
+.guide small { font-size:14px; color:#cbbcd6; }
+.guide a[aria-current] { background:var(--c); color:#1c1024; }
+.guide a[aria-current] b,.guide a[aria-current] small { color:#1c1024; }
 .carousel { position:relative; flex:1; min-height:0; padding:0; }
 .track { position:relative; height:100%; display:flex; gap:clamp(8px,1.4vw,24px); padding-inline:calc((100% - var(--w)) / 2); overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:none; }
 .track::-webkit-scrollbar { display:none; }
 .track:focus-visible { outline:3px solid #fff; outline-offset:-3px; }
-.card { position:relative; flex:0 0 var(--w); height:100%; scroll-snap-align:center; overflow:hidden; border-radius:6px; cursor:pointer; }
+.card { position:relative; flex:0 0 var(--w); height:100%; scroll-snap-align:center; overflow:hidden; border:4px solid var(--c); border-radius:6px; cursor:pointer; }
 .card.on { cursor:auto; }
 .card > svg,.card > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
 .card::after { content:""; position:absolute; inset:0; background:#1c1024; opacity:.62; pointer-events:none; transition:opacity .35s; }
@@ -26,7 +35,7 @@ header .brand { display:flex; align-items:center; gap:11px; color:#fff; font:19p
 .cap { position:absolute; z-index:1; inset:auto 0 0; padding:90px clamp(20px,4vw,64px) clamp(20px,3.4vw,48px); background:linear-gradient(transparent,rgba(16,7,24,.62) 45%,rgba(16,7,24,.9)); }
 .cap h2 { font-weight:400; font-size:clamp(32px,4.4vw,64px); line-height:1.05; margin:0 0 12px; text-wrap:balance; }
 .cap p { font-size:clamp(17px,1.5vw,22px); line-height:1.45; max-width:48ch; margin:0 0 10px; }
-.cap .step { margin:0 0 8px; color:#ffb454; font:600 clamp(15px,1.3vw,20px)/1.35 "Segoe UI",system-ui,sans-serif; }
+.cap .step { margin:0 0 8px; color:var(--c); font:600 clamp(15px,1.3vw,20px)/1.35 "Segoe UI",system-ui,sans-serif; }
 .cap a { display:inline-block; padding:8px 0; font:600 16px/1.5 "Segoe UI",system-ui,sans-serif; }
 .carousel button { position:absolute; z-index:2; top:42%; width:76px; height:76px; margin-top:-38px; padding:0; border:0; border-radius:50%; background:#fff; color:#1c1024; cursor:pointer; box-shadow:0 4px 22px rgba(0,0,0,.35); transition:transform .15s; }
 .carousel button:hover { transform:scale(1.08); }
@@ -40,8 +49,9 @@ header .brand { display:flex; align-items:center; gap:11px; color:#fff; font:19p
 h1 { font-size:19px; line-height:1.3; font-weight:400; margin:0; }
 .dots { display:flex; justify-content:flex-end; }
 .dots a { display:grid; place-items:center; flex:0 1 32px; min-width:0; height:44px; }
-.dots a::before { content:""; width:11px; height:11px; border-radius:50%; border:2px solid #cbbcd6; }
-.dots a[aria-current]::before { background:#fff; border-color:#fff; }
+.dots a::before { content:""; width:11px; height:11px; border-radius:50%; border:2px solid var(--c); }
+.dots a[aria-current]::before { background:var(--c); }
+.dots [data-b="1"] + [data-b="2"],.dots [data-b="2"] + [data-b="3"] { margin-left:14px; }
 
 /* La pregunta que sale cada tres escenarios, y la invitación */
 .ask { background:#33203f; overflow-y:auto; }
@@ -156,7 +166,10 @@ footer { margin-top:44px; border-top:1px solid var(--line); padding:26px 0 40px;
   .carousel button{width:56px;height:56px;margin-top:-28px} .carousel button svg{width:28px;height:28px}
   .next{right:8px} .prev{left:8px}
   .under h1{font-size:16px;white-space:normal}
-  .dots{display:grid;grid-template-columns:repeat(17,1fr)} .dots a{height:28px}
+  /* En el móvil solo se ven los puntos del bloque en el que se está */
+  .dots a{height:28px;flex:0 1 7.6vw} .carousel .cap .step{display:none} .dots a[data-b]{margin-left:0}
+  .stage[data-b="1"] .dots a:not([data-b="1"]),.stage[data-b="2"] .dots a:not([data-b="2"]),.stage[data-b="3"] .dots a:not([data-b="3"]){display:none}
+  .guide{gap:6px;width:90vw;padding-bottom:8px} .guide a{display:block;padding:6px 8px;font-size:13px} .guide b{display:inline;font-size:13px} .guide b::after{content:". "} .guide span{display:inline} .guide strong{display:inline} .guide small{display:none}
   .menu{position:static;font-size:16px}
   .menu > div{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 12px;width:90vw}
   .menu .mark{display:none}
@@ -246,3 +259,12 @@ button.btn:disabled { opacity:.6; cursor:default; }
 .hp { position:absolute; left:-9999px; }
 .status { min-height:1.7em; font-weight:700; color:#22643a; outline:0; }
 .status.error { color:#a3261b; }
+/* Los tres bloques: un color para cada uno. La guía va encima del carrusel, en las fichas y en Escenarios */
+[data-b="1"] { --c:#ffb454; }
+[data-b="2"] { --c:#5fd3b3; }
+[data-b="3"] { --c:#f3a0c4; }
+.photo[data-b] { border-top:4px solid var(--c); }
+.block h2 { display:flex; align-items:center; gap:12px; }
+.block h2 b { flex:none; display:grid; place-items:center; width:42px; height:30px; border-radius:4px; background:var(--c); color:#1c1024; font:600 18px/1 "Segoe UI",system-ui,sans-serif; }
+main .block { scroll-margin-top:calc(var(--menu) - 10px); }
+.ways .see { font:600 16px/1.5 "Segoe UI",system-ui,sans-serif; }

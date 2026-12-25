@@ -17,23 +17,25 @@
     return a;
   };
   // Grupos de tres con una pausa detrás. Si en el grupo hay un escenario que se presta a malentendidos (los que tienen
-  // plantilla quiz-…), la pausa comprueba si se ha entendido; si no, pregunta cuál interesa más. Los del paso 3 se barajan.
+  // plantilla quiz-…), la pausa comprueba si se ha entendido; si no, pregunta cuál interesa más. Los grupos no mezclan
+  // bloques; en cada bloque van primero los que tienen data-fixed y los demás se barajan.
   const copy = id => stage.querySelector('#' + id).content.firstElementChild.cloneNode(true);
   const hasQuiz = c => !!stage.querySelector('#quiz-' + c.dataset.id);
-  const all = [...track.children], fixed = [['aligned', 'successor', 'computations'], ['past', 'attention', 'dignity']];
-  const rest = shuffle(all.filter(c => 'more' in c.dataset && !fixed.flat().includes(c.dataset.id)));
-  const card = id => all.find(c => c.dataset.id === id);
-  const groups = fixed.map(ids => ids.map(card));
-  groups.push([...rest.splice(0, 2), card('shield')]);
-  const join = groups.length;  // la invitación va tras el primer grupo sin pregunta de comprensión
-  while (rest.length) groups.push(rest.splice(0, 3));
+  const guide = [...stage.querySelectorAll('.guide a')];
+  const all = [...track.children], groups = [];
+  let join;  // la invitación a proponer va al final del primer bloque
+  guide.forEach(g => {
+    const mine = all.filter(c => c.dataset.b === g.dataset.b), free = shuffle(mine.filter(c => !('fixed' in c.dataset)));
+    const list = [...mine.filter(c => 'fixed' in c.dataset), ...free];
+    while (list.length) groups.push(list.splice(0, 3));
+    join ??= groups.length - 1;
+  });
   groups.forEach((three, i) => {
     track.append(...three);
     three.forEach(c => dotBox.append(dotOf.get(c)));
     const tricky = three.find(hasQuiz);
-    if (tricky) track.append(quiz(tricky));
-    else if (i === join) track.append(copy('join'));
-    else if (three.length === 3) track.append(question(three));
+    const pause = tricky ? quiz(tricky) : i === join ? copy('join') : three.length === 3 ? question(three) : null;
+    if (pause) { pause.dataset.b = three[0].dataset.b; track.append(pause); }
   });
   const cards = [...track.children];
 
@@ -115,6 +117,8 @@
     cards.forEach((c, k) => c.classList.toggle('on', k === i));
     // Las preguntas no tienen punto: se queda marcado el del último escenario visto
     const at = asks ? cards[i - 1] : cards[i];
+    stage.dataset.b = cards[i].dataset.b;
+    guide.forEach(g => g.dataset.b === stage.dataset.b ? g.setAttribute('aria-current', 'true') : g.removeAttribute('aria-current'));
     dotOf.forEach((d, c) => c === at ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
   };
   const go = (i, smooth = true) => {
@@ -141,6 +145,11 @@
   next.addEventListener('click', () => go(cur + 1));
   prev.addEventListener('click', () => go(cur - 1));
   dotOf.forEach((d, c) => d.addEventListener('click', e => { e.preventDefault(); go(cards.indexOf(c)); }));
+  guide.forEach(g => g.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    go(cards.findIndex(c => c.dataset.b === g.dataset.b));
+  }));
   cards.forEach((c, i) => c.addEventListener('click', e => { if (i !== cur) { e.preventDefault(); go(i); } }));
   addEventListener('keydown', e => {
     if (e.altKey || e.ctrlKey || e.metaKey || scrollY > innerHeight / 2) return;
