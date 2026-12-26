@@ -8,7 +8,8 @@
   const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const words = s => ' ' + plain(s).replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
   const items = [...document.querySelectorAll('.block li')].map(li => ({ li, text: words(li.textContent), full: '', raw: '' }));
-  const FILTERS = ['block', 'people', 'spec'];
+  const FILTERS = ['theme', 'block', 'people', 'spec'];
+  const themes = [...form.querySelectorAll('.themes button')];
 
   // Palabras cortas, enteras; las demás, por el principio y sin el plural
   const tokens = q => words(q).trim().split(' ').filter(Boolean).map(w => w.length < 4 ? ` ${w} ` : ' ' + (w.length > 4 ? w.replace(/e?s$/, '') : w));
@@ -26,7 +27,7 @@
     const ts = tokens(box.q.value), on = ts.length > 0 || FILTERS.some(f => box[f].value);
     let n = 0;
     for (const it of items) {
-      const ok = FILTERS.every(f => !box[f].value || it.li.dataset[f] === box[f].value) && ts.every(t => it.text.includes(t) || it.full.includes(t));
+      const ok = FILTERS.every(f => !box[f].value || it.li.dataset[f].split(' ').includes(box[f].value)) && ts.every(t => it.text.includes(t) || it.full.includes(t));
       it.li.hidden = !ok;
       n += ok;
       it.li.querySelector('.found')?.remove();
@@ -42,6 +43,7 @@
     others.forEach(o => { o.hidden = on; });
     status.textContent = n === 0 ? d.none : n === 1 ? d.one : d.many.replace('{n}', n);
     clear.hidden = !on;
+    themes.forEach(b => b.setAttribute('aria-pressed', b.value === box.theme.value));
     nothing.hidden = n > 0;
     const p = new URLSearchParams();
     for (const f of ['q', ...FILTERS]) if (box[f].value.trim()) p.set(f, box[f].value.trim());
@@ -50,14 +52,17 @@
 
   const p = new URLSearchParams(location.search);
   for (const f of ['q', ...FILTERS]) if (p.has(f)) box[f].value = p.get(f);
+  if (!themes.some(b => b.value === box.theme.value)) box.theme.value = '';
   form.hidden = false;
   const focus = () => { if (location.hash === '#search') { form.scrollIntoView(); box.q.focus({ preventScroll: true }); } };
   focus();
   addEventListener('hashchange', focus);
   run();
   form.addEventListener('input', run);
+  // Un tema cada vez; al volver a pulsarlo se quita
+  themes.forEach(b => b.addEventListener('click', () => { box.theme.value = box.theme.value === b.value ? '' : b.value; run(); }));
   form.addEventListener('submit', e => { e.preventDefault(); run(); });
-  form.addEventListener('reset', () => setTimeout(() => { run(); box.q.focus(); }));
+  form.addEventListener('reset', () => setTimeout(() => { box.theme.value = ''; run(); box.q.focus(); }));
   // La guía de colores lleva a un bloque que puede estar escondido: antes se limpia la búsqueda
   document.querySelectorAll('.guide a').forEach(a => a.addEventListener('click', () => { if (!clear.hidden) { form.querySelectorAll('input,select').forEach(x => { x.value = ''; }); run(); } }));
   fetch(d.index).then(r => r.json()).then(j => {

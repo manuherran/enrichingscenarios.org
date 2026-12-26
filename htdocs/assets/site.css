@@ -289,6 +289,12 @@ header .tools { display:flex; gap:22px; }
 .search input { padding:13px 15px; font-size:19px; }
 .search input:focus-visible,.search select:focus-visible,.search button:focus-visible { outline:3px solid var(--accent); outline-offset:1px; }
 .search [role=status] { color:var(--ink); font-weight:600; }
+.themes { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; border:0; }
+.themes legend { padding:0; margin-bottom:6px; }
+.search .themes button { margin:0; padding:7px 13px; border:1px solid #8b7f94; border-radius:20px; background:#fff; color:var(--ink); text-decoration:none; }
+.search .themes button:hover { border-color:var(--accent); color:var(--accent); }
+.search .themes button[aria-pressed=true] { border-color:var(--accent); background:var(--accent); color:#fff; }
+.themes small { margin-left:3px; font-size:13px; opacity:.75; }
 .search button { margin-left:12px; padding:4px 0; border:0; background:none; color:var(--accent); font:inherit; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
 .list .found { display:block; margin-top:6px; padding-left:10px; border-left:3px solid var(--line); font-size:16px; }
 @media (max-width:700px) { .search { grid-template-columns:1fr 1fr; } header .tools { gap:16px; } }
