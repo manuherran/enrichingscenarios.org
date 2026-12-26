@@ -161,11 +161,6 @@
   next.addEventListener('click', () => go(cur + 1));
   prev.addEventListener('click', () => go(cur - 1));
   dotOf.forEach((d, c) => d.addEventListener('click', e => { e.preventDefault(); go(cards.indexOf(c)); }));
-  guide.forEach(g => g.addEventListener('click', e => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault();
-    go(cards.findIndex(c => c.dataset.b === g.dataset.b));
-  }));
   cards.forEach((c, i) => c.addEventListener('click', e => { if (i !== cur) { e.preventDefault(); go(i); } }));
   addEventListener('keydown', e => {
     if (e.altKey || e.ctrlKey || e.metaKey || scrollY > innerHeight / 2) return;

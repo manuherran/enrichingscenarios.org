@@ -7,7 +7,7 @@
   const others = [...document.querySelectorAll('main > section:not(.block)')];
   const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const words = s => ' ' + plain(s).replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
-  const items = [...document.querySelectorAll('.block li')].map(li => ({ li, text: words(li.textContent), full: '', raw: '' }));
+  const items = [...document.querySelectorAll('.block li[data-id]')].map(li => ({ li, text: words(li.textContent), full: '', raw: '' }));
   const FILTERS = ['theme', 'block', 'people', 'spec'];
   const themes = [...form.querySelectorAll('.themes button')];
 
@@ -39,8 +39,9 @@
         it.li.querySelector('span').append(p);
       }
     }
-    blocks.forEach(b => { b.hidden = !b.querySelector('li:not([hidden])'); });
+    blocks.forEach(b => { b.hidden = !b.querySelector('li[data-id]:not([hidden])'); });
     others.forEach(o => { o.hidden = on; });
+    document.querySelectorAll('.block .more').forEach(x => { x.hidden = on; });
     status.textContent = n === 0 ? d.none : n === 1 ? d.one : d.many.replace('{n}', n);
     clear.hidden = !on;
     themes.forEach(b => b.setAttribute('aria-pressed', b.value === box.theme.value));
