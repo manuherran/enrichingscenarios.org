@@ -341,3 +341,23 @@ header .tools { display:flex; gap:22px; }
   .four .opts b { padding-right:8px; font-size:14px; white-space:nowrap; }
   .ask.four.done h2 { font-size:17px; margin-bottom:8px; } .ask.four.done .opts img { height:28px; } .ask.four.done .opts span { padding-block:4px; font-size:14px; }
 }
+
+/* Infografía de un bloque (página Escenarios): qué hay en el bloque y dónde se responden sus preguntas */
+.blockfig { margin:18px 0 0; padding:16px 16px 14px; border:1px solid var(--line); border-radius:10px; background:#fff }
+.blockfig .bf-top { border-top:4px solid var(--c); border-radius:6px; background:#fffaf2; padding:10px 12px }
+.blockfig h4 { margin:0 0 8px; font:600 13px/1.3 "Segoe UI",system-ui,sans-serif; letter-spacing:.04em; text-transform:uppercase; color:#6b5a76 }
+.blockfig .chips { display:flex; flex-wrap:wrap; gap:7px; margin:0; padding:0; list-style:none }
+.blockfig .chips li { margin:0 }
+.blockfig .chips a { display:inline-block; padding:4px 10px; border:1px solid var(--line); border-left:4px solid var(--c); border-radius:5px; background:#fff; color:var(--ink); text-decoration:none; font:15px/1.35 "Segoe UI",system-ui,sans-serif }
+.blockfig .chips a:hover { border-color:var(--accent); background:#faf5fd }
+.blockfig [data-b="1"] { --c:#e8912a } .blockfig [data-b="2"] { --c:#2fa98a } .blockfig [data-b="3"] { --c:#d4699a }
+.blockfig .bf-mid { display:flex; align-items:center; gap:10px; margin:14px 0 12px; color:#6b5a76; font:15px/1.3 "Segoe UI",system-ui,sans-serif }
+.blockfig .bf-mid::before,.blockfig .bf-mid::after { content:""; flex:1; height:1px; background:var(--line) }
+.blockfig .bf-rows { display:grid; gap:10px }
+.blockfig .bf-q { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:14px; align-items:start; padding:11px 12px; border:1px solid var(--line); border-radius:8px }
+.blockfig .bf-t { font-size:16px }
+.blockfig .bf-t strong { display:block; margin-bottom:3px }
+.blockfig .bf-key { margin:12px 0 0; font:14px/1.5 "Segoe UI",system-ui,sans-serif; color:#6b5a76 }
+.blockfig .bf-key span { white-space:nowrap; margin-right:12px }
+.blockfig .bf-key span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; background:var(--c) }
+@media (max-width:640px) { .blockfig .bf-q { grid-template-columns:1fr; gap:9px } }
