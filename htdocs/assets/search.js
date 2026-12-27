@@ -40,8 +40,9 @@
       }
     }
     blocks.forEach(b => { b.hidden = !b.querySelector('li[data-id]:not([hidden])'); });
+    document.querySelectorAll('.group').forEach(g => { g.hidden = !g.querySelector('li[data-id]:not([hidden])'); });
     others.forEach(o => { o.hidden = on; });
-    document.querySelectorAll('.block .more').forEach(x => { x.hidden = on; });
+    document.querySelectorAll('.block .more, .groups').forEach(x => { x.hidden = on; });
     status.textContent = n === 0 ? d.none : n === 1 ? d.one : d.many.replace('{n}', n);
     clear.hidden = !on;
     themes.forEach(b => b.setAttribute('aria-pressed', b.value === box.theme.value));
