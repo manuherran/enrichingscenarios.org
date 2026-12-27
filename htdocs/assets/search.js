@@ -2,6 +2,8 @@
 {
   const form = document.querySelector('#search'), d = form.dataset, box = form.elements;
   const status = form.querySelector('[role=status]'), clear = form.querySelector('[type=reset]'), nothing = form.querySelector('.nothing');
+  const groups = [...document.querySelectorAll('details.group')];
+  let before = null;  // cuáles estaban abiertos antes de buscar
   const blocks = [...document.querySelectorAll('.block')];
   // Lo demás de la página (ejercicios, mapa, preparativos) se esconde mientras se busca
   const others = [...document.querySelectorAll('main > section:not(.block)')];
@@ -40,9 +42,11 @@
       }
     }
     blocks.forEach(b => { b.hidden = !b.querySelector('li[data-id]:not([hidden])'); });
-    document.querySelectorAll('.group').forEach(g => { g.hidden = !g.querySelector('li[data-id]:not([hidden])'); });
+    if (on) before ??= groups.map(g => g.open);
+    groups.forEach((g, i) => { g.hidden = !g.querySelector('li[data-id]:not([hidden])'); if (on) g.open = !g.hidden; else if (before) g.open = before[i]; });
+    if (!on) before = null;
     others.forEach(o => { o.hidden = on; });
-    document.querySelectorAll('.block .more, .groups').forEach(x => { x.hidden = on; });
+    document.querySelectorAll('.block .more').forEach(x => { x.hidden = on; });
     status.textContent = n === 0 ? d.none : n === 1 ? d.one : d.many.replace('{n}', n);
     clear.hidden = !on;
     themes.forEach(b => b.setAttribute('aria-pressed', b.value === box.theme.value));
@@ -56,10 +60,13 @@
   for (const f of ['q', ...FILTERS]) if (p.has(f)) box[f].value = p.get(f);
   if (!themes.some(b => b.value === box.theme.value)) box.theme.value = '';
   form.hidden = false;
+  // Un enlace a algo plegado (#g-work, #p-simple) lo abre
+  const unfold = () => { const x = location.hash && document.getElementById(location.hash.slice(1)); if (x?.tagName === 'DETAILS') { x.open = true; x.scrollIntoView(); } };
   const focus = () => { if (location.hash === '#search') { form.scrollIntoView(); box.q.focus({ preventScroll: true }); } };
   focus();
-  addEventListener('hashchange', focus);
+  addEventListener('hashchange', () => { focus(); unfold(); });
   run();
+  unfold();
   form.addEventListener('input', run);
   // Un tema cada vez; al volver a pulsarlo se quita
   themes.forEach(b => b.addEventListener('click', () => { box.theme.value = box.theme.value === b.value ? '' : b.value; run(); }));

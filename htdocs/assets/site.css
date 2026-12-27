@@ -282,12 +282,22 @@ main .block { scroll-margin-top:calc(var(--menu) - 10px); }
 .block .more h3 { margin-top:0; margin-bottom:10px; }
 .block .more > :last-child { margin-bottom:0; }
 /* Grupos del tercer bloque y «Cinco para empezar» */
-.groups { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 8px; }
-.groups a { padding:7px 13px; border:1px solid var(--line); border-left:4px solid var(--c); border-radius:5px; background:#fff; color:var(--ink); text-decoration:none; font:15px/1.35 "Segoe UI",system-ui,sans-serif; }
-.groups a:hover { border-color:var(--accent); color:var(--accent); }
-.groups small { margin-left:3px; font-size:13px; color:var(--soft); }
-.group { scroll-margin-top:calc(var(--menu) + 6px); }
-.group h3 { margin:42px 0 4px; font-size:21px; }
+.group,.whys details { scroll-margin-top:calc(var(--menu) + 6px); }
+.group { border-top:1px solid var(--line); }
+.group:last-of-type { border-bottom:1px solid var(--line); }
+.group summary,.fold summary { position:relative; padding:14px 0 14px 34px; list-style:none; cursor:pointer; }
+.group summary::-webkit-details-marker,.fold summary::-webkit-details-marker { display:none; }
+.group summary::before,.fold summary::before { content:""; position:absolute; left:8px; top:24px; width:9px; height:9px; border:solid var(--accent); border-width:0 2px 2px 0; transform:rotate(-45deg); }
+.group[open] summary::before,.fold[open] summary::before { transform:rotate(45deg); }
+.group summary h3 { margin:0; font-size:21px; color:var(--accent); }
+.group summary:hover h3,.fold summary:hover { text-decoration:underline; text-underline-offset:4px; }
+.group summary small { margin-left:4px; font:15px "Segoe UI",system-ui,sans-serif; color:var(--soft); }
+.group summary span { display:block; margin-top:2px; color:var(--soft); font-size:16px; line-height:1.45; }
+.group[open] summary span { display:none; }
+.group .list { margin:0 0 20px; }
+.fold { margin:20px 0; border-block:1px solid var(--line); }
+.fold summary { color:var(--accent); }
+.fold summary::before { top:20px; }
 .start { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; list-style:none; margin:20px 0 0; padding:0; }
 .start li { margin:0; padding:0; }
 .start a { display:block; color:var(--ink); text-decoration:none; font:15px/1.4 "Segoe UI",system-ui,sans-serif; }
