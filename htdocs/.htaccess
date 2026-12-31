@@ -43,12 +43,32 @@ RewriteRule ^es/escenarios/el-sueno-de-teilhard(/.*)?$ https://enrichingscenario
 # Escenarios unidos a otros el 31-12-2026
 RewriteRule ^scenarios/the-relay-race(/.*)?$ https://enrichingscenarios.org/scenarios/repairing-a-plane-in-mid-flight/ [L,R=301]
 RewriteRule ^es/escenarios/la-carrera-de-relevos(/.*)?$ https://enrichingscenarios.org/es/escenarios/reparar-un-avion-en-pleno-vuelo/ [L,R=301]
-RewriteRule ^scenarios/the-ultimatum(/.*)?$ https://enrichingscenarios.org/scenarios/the-war-of-the-switch/ [L,R=301]
-RewriteRule ^es/escenarios/el-ultimatum(/.*)?$ https://enrichingscenarios.org/es/escenarios/la-guerra-del-interruptor/ [L,R=301]
+RewriteRule ^scenarios/the-ultimatum(/.*)?$ https://enrichingscenarios.org/scenarios/the-artilect-war/ [L,R=301]
+RewriteRule ^es/escenarios/el-ultimatum(/.*)?$ https://enrichingscenarios.org/es/escenarios/la-guerra-de-los-artilectos/ [L,R=301]
 RewriteRule ^scenarios/the-ones-in-the-middle(/.*)?$ https://enrichingscenarios.org/scenarios/the-door-that-does-not-open/ [L,R=301]
 RewriteRule ^es/escenarios/los-del-medio(/.*)?$ https://enrichingscenarios.org/es/escenarios/la-puerta-que-no-se-abre/ [L,R=301]
 RewriteRule ^scenarios/nobody-knows-why(/.*)?$ https://enrichingscenarios.org/scenarios/nobody-knows-how-to-fix-it/ [L,R=301]
 RewriteRule ^es/escenarios/nadie-sabe-por-que(/.*)?$ https://enrichingscenarios.org/es/escenarios/nadie-sabe-arreglarlo/ [L,R=301]
+
+# Escenarios que cambiaron de nombre el 31-12-2026
+RewriteRule ^scenarios/brains-in-vats(/.*)?$ https://enrichingscenarios.org/scenarios/the-experience-machine/ [L,R=301]
+RewriteRule ^es/escenarios/cerebros-en-una-cubeta(/.*)?$ https://enrichingscenarios.org/es/escenarios/la-maquina-de-experiencias/ [L,R=301]
+RewriteRule ^scenarios/the-rotary-phone(/.*)?$ https://enrichingscenarios.org/scenarios/battlestar-galactica/ [L,R=301]
+RewriteRule ^es/escenarios/el-telefono-de-disco(/.*)?$ https://enrichingscenarios.org/es/escenarios/battlestar-galactica/ [L,R=301]
+RewriteRule ^scenarios/nine-hours-in-quebec(/.*)?$ https://enrichingscenarios.org/scenarios/the-carrington-event/ [L,R=301]
+RewriteRule ^es/escenarios/nueve-horas-en-quebec(/.*)?$ https://enrichingscenarios.org/es/escenarios/el-evento-carrington/ [L,R=301]
+RewriteRule ^scenarios/the-keys-to-the-house(/.*)?$ https://enrichingscenarios.org/scenarios/the-handover/ [L,R=301]
+RewriteRule ^es/escenarios/las-llaves-de-casa(/.*)?$ https://enrichingscenarios.org/es/escenarios/la-entrega-del-mando/ [L,R=301]
+RewriteRule ^scenarios/the-war-of-the-switch(/.*)?$ https://enrichingscenarios.org/scenarios/the-artilect-war/ [L,R=301]
+RewriteRule ^es/escenarios/la-guerra-del-interruptor(/.*)?$ https://enrichingscenarios.org/es/escenarios/la-guerra-de-los-artilectos/ [L,R=301]
+RewriteRule ^scenarios/the-eye-that-never-sleeps(/.*)?$ https://enrichingscenarios.org/scenarios/1984/ [L,R=301]
+RewriteRule ^es/escenarios/el-ojo-que-no-duerme(/.*)?$ https://enrichingscenarios.org/es/escenarios/1984/ [L,R=301]
+RewriteRule ^scenarios/the-unseen-hand(/.*)?$ https://enrichingscenarios.org/scenarios/the-protector-god/ [L,R=301]
+RewriteRule ^es/escenarios/la-mano-que-no-se-ve(/.*)?$ https://enrichingscenarios.org/es/escenarios/el-dios-protector/ [L,R=301]
+RewriteRule ^scenarios/the-kindergarten(/.*)?$ https://enrichingscenarios.org/scenarios/the-benevolent-dictator/ [L,R=301]
+RewriteRule ^es/escenarios/el-jardin-de-infancia(/.*)?$ https://enrichingscenarios.org/es/escenarios/el-dictador-benevolo/ [L,R=301]
+RewriteRule ^scenarios/written-for-nobody(/.*)?$ https://enrichingscenarios.org/scenarios/the-dead-internet/ [L,R=301]
+RewriteRule ^es/escenarios/escrito-para-nadie(/.*)?$ https://enrichingscenarios.org/es/escenarios/la-internet-muerta/ [L,R=301]
 
 DirectoryIndex index.html
 Options -Indexes
