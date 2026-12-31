@@ -29,8 +29,8 @@ RewriteRule ^es/escenarios/calentar-el-agua(/.*)?$ https://enrichingscenarios.or
 # Nombres antiguos de «La meseta» y «Nadie sabe por qué» (cambiados el 22-12-2026)
 RewriteRule ^scenarios/five-hundred-times-more(/.*)?$ https://enrichingscenarios.org/scenarios/the-plateau/ [L,R=301]
 RewriteRule ^es/escenarios/quinientas-veces-mas(/.*)?$ https://enrichingscenarios.org/es/escenarios/la-meseta/ [L,R=301]
-RewriteRule ^scenarios/seventeen-million-lines(/.*)?$ https://enrichingscenarios.org/scenarios/nobody-knows-why/ [L,R=301]
-RewriteRule ^es/escenarios/diecisiete-millones-de-lineas(/.*)?$ https://enrichingscenarios.org/es/escenarios/nadie-sabe-por-que/ [L,R=301]
+RewriteRule ^scenarios/seventeen-million-lines(/.*)?$ https://enrichingscenarios.org/scenarios/nobody-knows-how-to-fix-it/ [L,R=301]
+RewriteRule ^es/escenarios/diecisiete-millones-de-lineas(/.*)?$ https://enrichingscenarios.org/es/escenarios/nadie-sabe-arreglarlo/ [L,R=301]
 
 # Nombre antiguo de «El tigre y la mosca» (cambiado el 23-12-2026)
 RewriteRule ^scenarios/the-mosquito-in-the-room(/.*)?$ https://enrichingscenarios.org/scenarios/the-tiger-and-the-fly/ [L,R=301]
@@ -39,6 +39,16 @@ RewriteRule ^es/escenarios/el-mosquito-en-la-habitacion(/.*)?$ https://enriching
 # El escenario de Teilhard cambió de nombre el 23-12-2026
 RewriteRule ^scenarios/teilhards-dream(/.*)?$ https://enrichingscenarios.org/scenarios/the-noosphere-awakens/ [L,R=301]
 RewriteRule ^es/escenarios/el-sueno-de-teilhard(/.*)?$ https://enrichingscenarios.org/es/escenarios/la-noosfera-despierta/ [L,R=301]
+
+# Escenarios unidos a otros el 31-12-2026
+RewriteRule ^scenarios/the-relay-race(/.*)?$ https://enrichingscenarios.org/scenarios/repairing-a-plane-in-mid-flight/ [L,R=301]
+RewriteRule ^es/escenarios/la-carrera-de-relevos(/.*)?$ https://enrichingscenarios.org/es/escenarios/reparar-un-avion-en-pleno-vuelo/ [L,R=301]
+RewriteRule ^scenarios/the-ultimatum(/.*)?$ https://enrichingscenarios.org/scenarios/the-war-of-the-switch/ [L,R=301]
+RewriteRule ^es/escenarios/el-ultimatum(/.*)?$ https://enrichingscenarios.org/es/escenarios/la-guerra-del-interruptor/ [L,R=301]
+RewriteRule ^scenarios/the-ones-in-the-middle(/.*)?$ https://enrichingscenarios.org/scenarios/the-door-that-does-not-open/ [L,R=301]
+RewriteRule ^es/escenarios/los-del-medio(/.*)?$ https://enrichingscenarios.org/es/escenarios/la-puerta-que-no-se-abre/ [L,R=301]
+RewriteRule ^scenarios/nobody-knows-why(/.*)?$ https://enrichingscenarios.org/scenarios/nobody-knows-how-to-fix-it/ [L,R=301]
+RewriteRule ^es/escenarios/nadie-sabe-por-que(/.*)?$ https://enrichingscenarios.org/es/escenarios/nadie-sabe-arreglarlo/ [L,R=301]
 
 DirectoryIndex index.html
 Options -Indexes

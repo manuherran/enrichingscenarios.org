@@ -409,3 +409,10 @@ header .tools { display:flex; gap:22px; }
 @media (max-width:600px) { .ch { grid-template-columns:1fr; } .bar span { padding:7px 6px; font-size:12.5px; } .bar strong { display:block; } }
 @media (min-width:901px) and (max-width:1200px) { .menu { font-size:16px; } .menu > div { gap:13px; } }
 @media (min-width:701px) and (max-width:900px) { .menu { font-size:14px; } .menu > div { gap:8px; } .menu .mark { display:none; } }
+/* Índice al principio de las páginas largas */
+.toc { margin-top:28px; padding-bottom:0; }
+.toc p { margin:0 0 8px; }
+.toc + section { margin-top:0; }
+.glance { margin:10px 0 0; padding-left:34px; }
+.glance li { margin:0 0 7px; font-size:17px; line-height:1.5; }
+.glance small { color:var(--soft); font:14px "Segoe UI",system-ui,sans-serif; }
