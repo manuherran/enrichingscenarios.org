@@ -21,7 +21,7 @@ function fin($codigo, $clave) {
         exit;
     }
     // Sin JavaScript: una página mínima
-    $textos = $es ? array('ok' => 'Gracias. Hemos recibido tu escenario.', 'mal' => 'No se ha podido enviar. Lo que has escrito sigue aquí: prueba otra vez o escríbenos por correo.') : array('ok' => 'Thank you. We have received your scenario.', 'mal' => 'It could not be sent. What you have written is still here: try again or write to us by email.');
+    $textos = $es ? array('ok' => 'Gracias. Tu escenario ha llegado.', 'mal' => 'No se ha podido enviar. Lo que has escrito sigue aquí: prueba otra vez o escribe por correo.') : array('ok' => 'Thank you. Your scenario has been received.', 'mal' => 'It could not be sent. What you have written is still here: try again or write by email.');
     header('Content-Type: text/html; charset=utf-8');
     echo '<!doctype html><html lang="' . ($es ? 'es' : 'en') . '"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Enriching Scenarios</title><link rel="stylesheet" href="assets/site.css"><main class="wrap"><section><p>'
         . $textos[$codigo === 200 ? 'ok' : 'mal'] . '</p><p><a href="' . ($es ? 'es/' : './') . '">Enriching Scenarios</a></p></section></main></html>';
