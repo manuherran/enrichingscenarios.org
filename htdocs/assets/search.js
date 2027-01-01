@@ -2,6 +2,9 @@
 {
   const form = document.querySelector('#search'), d = form.dataset, box = form.elements;
   const status = form.querySelector('[role=status]'), clear = form.querySelector('[type=reset]'), nothing = form.querySelector('.nothing');
+  // Enlaces antiguos a lo que ahora tiene página propia
+  if (location.hash === '#winners') location.replace(d.compare + location.hash);
+  if (/^#p-/.test(location.hash)) location.replace(d.prep + location.hash);
   const groups = [...document.querySelectorAll('details.group')];
   let before = null;  // cuáles estaban abiertos antes de buscar
   const blocks = [...document.querySelectorAll('.block')];

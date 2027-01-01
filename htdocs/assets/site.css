@@ -35,7 +35,7 @@ header .brand { display:flex; align-items:center; gap:11px; color:#fff; font:19p
 .cap { position:absolute; z-index:1; inset:auto 0 0; padding:90px clamp(20px,4vw,64px) clamp(20px,3.4vw,48px); background:linear-gradient(transparent,rgba(16,7,24,.62) 45%,rgba(16,7,24,.9)); }
 .cap h2 { font-weight:400; font-size:clamp(32px,4.4vw,64px); line-height:1.05; margin:0 0 12px; text-wrap:balance; }
 .cap p { font-size:clamp(17px,1.5vw,22px); line-height:1.45; max-width:48ch; margin:0 0 10px; }
-.cap .step { margin:0 0 8px; color:var(--c); font:600 clamp(15px,1.3vw,20px)/1.35 "Segoe UI",system-ui,sans-serif; }
+.cap .step { display:table; margin:0 0 10px; padding:3px 12px; border-radius:5px; background:rgba(28,16,36,.9); color:var(--c); font:600 clamp(15px,1.3vw,20px)/1.35 "Segoe UI",system-ui,sans-serif; }
 .cap a { display:inline-block; padding:8px 0; font:600 16px/1.5 "Segoe UI",system-ui,sans-serif; }
 .carousel button { position:absolute; z-index:2; top:42%; width:76px; height:76px; margin-top:-38px; padding:0; border:0; border-radius:50%; background:#fff; color:#1c1024; cursor:pointer; box-shadow:0 4px 22px rgba(0,0,0,.35); transition:transform .15s; }
 .carousel button:hover { transform:scale(1.08); }
@@ -416,3 +416,7 @@ header .tools { display:flex; gap:22px; }
 .glance { margin:10px 0 0; padding-left:34px; }
 .glance li { margin:0 0 7px; font-size:17px; line-height:1.5; }
 .glance small { color:var(--soft); font:14px "Segoe UI",system-ui,sans-serif; }
+/* Tarjetas de cuatro en cuatro: escenarios parecidos y novedades */
+.start.four { grid-template-columns:repeat(4,minmax(0,1fr)); }
+@media (max-width:760px) { .start.four { grid-template-columns:1fr; } }
+.news { margin:24px 0 0; font:16px/1.5 "Segoe UI",system-ui,sans-serif; }
