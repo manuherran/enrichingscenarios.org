@@ -407,8 +407,8 @@ header .tools { display:flex; gap:22px; }
 .ch.ko a { border-left-color:#c9473d; }
 .ch a:hover { border-color:var(--accent); background:#faf5fd; }
 @media (max-width:600px) { .ch { grid-template-columns:1fr; } .bar span { padding:7px 6px; font-size:12.5px; } .bar strong { display:block; } }
-@media (min-width:901px) and (max-width:1200px) { .menu { font-size:16px; } .menu > div { gap:13px; } }
-@media (min-width:701px) and (max-width:900px) { .menu { font-size:14px; } .menu > div { gap:8px; } .menu .mark { display:none; } }
+@media (min-width:900.02px) and (max-width:1200.98px) { .menu { font-size:16px; } .menu > div { gap:10px; } }
+@media (min-width:700.02px) and (max-width:900px) { .menu { font-size:13.5px; } .menu > div { gap:5px; } .menu .mark { display:none; } }
 /* Índice al principio de las páginas largas */
 .toc { margin-top:28px; padding-bottom:0; }
 .toc p { margin:0 0 8px; }
