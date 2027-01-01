@@ -13,7 +13,7 @@
   const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const words = s => ' ' + plain(s).replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
   const items = [...document.querySelectorAll('.block li[data-id]')].map(li => ({ li, text: words(li.textContent), full: '', raw: '' }));
-  const FILTERS = ['theme', 'block', 'people', 'spec'];
+  const FILTERS = ['theme', 'block', 'people', 'spec', 'depth'];
   const themes = [...form.querySelectorAll('.themes button')];
 
   // Palabras cortas, enteras; las demás, por el principio y sin el plural
